@@ -1,9 +1,24 @@
-# 🔐 Collar Inteligente de Seguridad — Sistema Embebido con Walter DevKit  
-### *Alerta de emergencia mediante SMS + GPS en un wearable estético y discreto*
+# Collar Inteligente de Seguridad - Walter DevKit
+
+## Estado actual del firmware
+
+`masterCode.ino` es actualmente un prototipo de telemetria basado en el ejemplo
+Positioning de Walter. En cada ciclo:
+
+1. conecta el modem a LTE-M;
+2. solicita una posicion GNSS;
+3. recopila temperatura e informacion de celda;
+4. envia un paquete binario por socket a
+   `walterdemo.quickspot.io:1999`.
+
+El firmware actual **no espera un boton de emergencia, no envia SMS y no entra
+en deep sleep**. El servidor anterior es un destino de demostracion de terceros:
+antes de usar hardware real, cambia `SERV_ADDR` y `SERV_PORT` por infraestructura
+propia y revisa el formato de `dataBuf`.
 
 ---
 
-## 📘 Resumen del Proyecto
+## Vision del proyecto
 
 Este repositorio documenta el desarrollo completo de un **sistema embebido de seguridad personal** integrado en un **collar inteligente**, capaz de enviar un **SMS de emergencia** acompañado de la **ubicación GPS** del usuario cuando este presiona un botón oculto.
 
@@ -20,7 +35,7 @@ El dispositivo está encapsulado en una **carcasa 3D personalizada** diseñada p
 
 # 🧩 Descripción General
 
-El proyecto consiste en integrar un **sistema electrónico completo dentro de un collar**, combinando estética y funcionalidad. El usuario, al presionar discretamente un botón escondido, activa el sistema de emergencia:
+La vision consiste en integrar un **sistema electronico completo dentro de un collar**, combinando estetica y funcionalidad. El flujo descrito a continuacion es una hoja de ruta y todavia no esta implementado en `masterCode.ino`:
 
 1. El DevKit despierta del modo de bajo consumo  
 2. Se inicializa el módem celular  
@@ -91,16 +106,16 @@ Este módulo fue seleccionado porque:
 
 ---
 
-# 💻 Programación del Sistema
+# Programacion planificada
 
-El firmware se desarrolló en **ESP-32**, usando:
+Para completar la vision, el firmware debe incorporar:
 
 - `WalterModem.h` para manejar el módem y GNSS  
 - `HardwareSerial` para UART  
 - Interrupciones de GPIO  
 - Modo de bajo consumo del ESP32-S3  
 
-El sistema valida:
+El flujo final deberia validar:
 
 - Estado de SIM (`AT+CPIN?`)  
 - Registro de red (`AT+CEREG?`)  
@@ -121,6 +136,9 @@ El sistema se integra en una carcasa diseñada en CAD que:
 - Asegura firmeza mecánica  
 - Oculta la electrónica elegantemente  
 - Alberga batería, PCB y antenas  
+
+El siguiente bloque es un ejemplo conceptual, no el firmware que compila el
+repositorio:
 
 ```cpp
 #include <WalterModem.h>
@@ -231,6 +249,5 @@ void loop() {
 ```
 
 ```markdown
-
 
 
